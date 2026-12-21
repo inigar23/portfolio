@@ -1,0 +1,196 @@
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource/instrument-sans/latin-400.css';
+@import '@fontsource/instrument-sans/latin-500.css';
+@import '@fontsource/caveat/latin-400.css';
+
+/* Headlines are set in Instrument Serif (SIL Open Font License), self-hosted through @fontsource. */
+
+*{box-sizing:border-box}
+:root{
+  --ink:#03193c;--text:#000;--white:#fff;--moon:#f5ecdd;--lantern:#ffc46b;--night:#0a1230;--glass:#0a12308c;--edge:28px;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  font:400 14px/18px var(--sans);letter-spacing:-.05em;color:var(--moon)}
+body{margin:0;overflow:hidden;background:#0a1538}
+main,canvas,#still{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+main{overflow:clip;height:100svh;touch-action:pinch-zoom}
+button,input,textarea{color:inherit;font:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--lantern);outline-offset:2px;box-shadow:0 0 0 5px var(--night);border-radius:99px}
+
+/* ---------- shared controls ---------- */
+.glass{background:var(--glass);border-radius:99px;box-shadow:inset 0 0 0 1px #f5ecdd1f;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.pill,.dot,.duo>span,.glass{display:inline-flex;align-items:center;justify-content:center;height:42px;white-space:nowrap}
+.pill,.duo>span:first-child{background:var(--lantern);color:var(--night);border-radius:99px;padding:0 16px}
+.dot,.duo>.dot{width:42px;padding:0;background:var(--lantern);color:var(--night);border-radius:99px;flex:none}
+.duo{display:inline-flex}
+.duo>.dot{transition:transform .5s var(--ease)}
+.duo:hover>.dot{transform:translateX(4px)}
+.pill,.dot{transition:transform .5s var(--ease),background .3s}
+.dot:hover,.pill:hover{transform:scale(1.06)}
+
+/* ---------- header ---------- */
+header{position:absolute;inset:var(--edge) var(--edge) auto;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+header button{pointer-events:auto}
+#logo{margin-top:3px;display:block;line-height:0}
+#logo svg{display:block;overflow:visible}
+/* the wings fold toward the body, which leans 30 degrees */
+#logo .wings{transform-box:view-box;transform-origin:110.86px 10.61px;animation:fold 5.2s var(--ease) infinite}
+#logo:hover .wings{animation-duration:.9s}
+@keyframes fold{
+  0%,58%,100%{transform:rotate(30deg) scaleX(1) rotate(-30deg)}
+  64%{transform:rotate(30deg) scaleX(.18) rotate(-30deg)}
+  71%{transform:rotate(30deg) scaleX(1) rotate(-30deg)}
+  78%{transform:rotate(30deg) scaleX(.18) rotate(-30deg)}
+  86%{transform:rotate(30deg) scaleX(1) rotate(-30deg)}}
+nav{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;height:42px;padding:0 8px;background:var(--glass);border-radius:99px;box-shadow:inset 0 0 0 1px #f5ecdd1f;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);pointer-events:auto}
+nav button[aria-current]{color:var(--night)}
+#logo svg [fill="#03193C"]{fill:var(--moon)}
+nav button{position:relative;z-index:1;transition:color .3s;height:32px;padding:0 15px;margin:0 -3px;border-radius:16px}
+#thumb{position:absolute;top:5px;left:0;height:32px;width:0;border-radius:16px;background:var(--lantern);opacity:0;transition:transform .6s var(--ease),width .6s var(--ease),opacity .3s}
+#right{display:flex;gap:8px;align-items:center}
+#sound{gap:8px;padding:0 16px}
+#sound i{display:flex;align-items:center;gap:2px;height:16px}
+#sound b{width:1.5px;height:5px;border-radius:2px;background:currentColor}
+#sound b:nth-child(2){height:10px;animation-delay:-.2s!important}#sound b:nth-child(3){height:14px;animation-delay:-.52s!important}#sound b:nth-child(4){height:8px;animation-delay:-.35s!important}
+#sound[aria-pressed=true] b{animation:sound .68s ease-in-out infinite alternate}
+@keyframes sound{to{transform:scaleY(.32)}}
+
+/* ---------- chapter heading ---------- */
+#head{color:var(--moon);position:absolute;top:114px;left:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;pointer-events:none}
+#chapter{display:flex;gap:6px;word-spacing:1px}
+#chapter span{display:block;text-box:trim-both cap alphabetic}
+h1{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;font:400 min(4.8vw,7.8vh)/.84 var(--serif);letter-spacing:-.05em;color:var(--moon);text-shadow:0 2px 24px #050a1ecc,0 0 2px #050a1e99;pointer-events:auto}
+h1>span,h1>em{display:block;white-space:nowrap;text-box:trim-both cap alphabetic}
+h1 em{font-style:italic}
+#head p{margin:12px 0 0;text-shadow:0 1px 14px #050a1ee6,0 0 2px #050a1e99;font-size:16px;line-height:20px;pointer-events:auto;text-box:trim-both cap alphabetic}
+@supports not (text-box:trim-both cap alphabetic){h1{gap:6px}#head p{margin-top:6px}}
+/* each chapter's headline arrives word by word, then its paragraph line by line */
+#head .w{display:inline-block;opacity:0;translate:0 .32em;filter:blur(8px)}
+#head .row{display:block;opacity:0;translate:0 12px;filter:blur(4px)}
+#head.in .w{animation:word .9s var(--ease) calc(var(--i) * 75ms) forwards}
+#head.in .row{animation:word .8s var(--ease) var(--d) forwards}
+@keyframes word{to{opacity:1;translate:none;filter:none}}
+@media(prefers-reduced-motion:reduce){#head .w,#head .row{opacity:1;translate:none;filter:none;animation:none}}
+#head.cover{top:118px}
+.cover h1{flex-direction:row;gap:.22em;font-size:min(5.9vw,9.6vh)}
+/* Chapter 3 sets its headline on one line so the paragraph clears the academy's spire */
+.c3 h1{flex-direction:row;gap:.22em}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* ---------- things pinned to the book ---------- */
+footer{position:absolute;left:0;bottom:max(var(--edge),env(safe-area-inset-bottom));width:100%;z-index:2;display:flex;justify-content:center;gap:8px;pointer-events:none;flex-wrap:wrap;padding:0 16px}
+footer button,footer a{pointer-events:auto}
+#next span{margin-right:8px}
+/* Read again / social pills: denser glass so the light label holds over the meadow */
+.read.glass{color:var(--moon);background:#0a1230b3;padding:0 16px}
+.tab,.pin{position:absolute;transform:translate(-50%,-50%)}
+.tab{z-index:1;height:clamp(17px,3.1vh,42px);width:3.4vw}
+.tab:after,.pin:after{content:attr(aria-label);position:absolute;top:50%;left:85%;display:flex;align-items:center;height:32px;padding:0 14px;border-radius:99px;background:var(--glass);color:var(--moon);box-shadow:inset 0 0 0 1px #f5ecdd33;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-8px,-50%);transition:opacity .25s,transform .5s var(--ease)}
+.tab:hover:after,.pin:hover:after,.pin:focus-visible:after,.tab:focus-visible:after{opacity:1;transform:translate(0,-50%)}
+.pin{display:flex;width:11vw;height:14vh;justify-content:center;align-items:center}
+/* the envelope keeps its seal in view: the button and its label sit on the page in front, the whole envelope stays clickable */
+.pin[data-name=letter]{width:8vw;height:17vh;align-items:flex-end;transform:translate(-50%,calc(-100% + 21px))}
+.pin[data-name=letter]:after{top:calc(100% + 26px)}
+.pin:before{content:'+';display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--lantern);color:var(--night);font-size:18px;letter-spacing:0;transition:transform .5s var(--ease)}
+.pin:hover:before{transform:rotate(90deg) scale(1.06)}
+.pin:after{left:50%;top:calc(50% - 46px);transform:translate(-50%,-40%)}
+.pin:hover:after,.pin:focus-visible:after{transform:translate(-50%,-50%)}
+
+/* ---------- cards that open over the scene ---------- */
+dialog{color:inherit;border:0;background:transparent;padding:0;margin:0;position:fixed;inset:0;width:100vw;height:100svh;max-width:none;max-height:none;overflow:hidden}
+dialog[open]{display:grid;place-items:center;place-content:center}
+dialog::backdrop{background:#050a1e8c;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);animation:veil .45s both}
+@keyframes veil{from{opacity:0}}
+.deck{position:relative;width:480px;height:600px;scale:var(--fit,1)}
+.bar{position:absolute;left:0;right:0;bottom:calc(100% + 16px);height:58px;display:flex;justify-content:space-between;align-items:center;animation:rise .7s .15s var(--ease) both}
+.pager{height:58px;padding:0 8px;gap:8px;color:var(--moon)}
+.bar .close{margin-right:-2px}
+.pager .dot{color:var(--night)}
+.count{display:flex;gap:4px;min-width:42px;justify-content:center}
+.count b{font-weight:400}.count i{font-style:normal;opacity:.5}
+.card{color:#000;position:absolute;inset:0;background:#fdf0d8 url(/art/card-paper.webp) center/cover;overflow:clip}
+.card.under{animation:slip .7s .05s var(--ease) both}
+.card.top{rotate:2deg;box-shadow:0 0 8px #00000040;animation:deal .8s var(--ease) both;transform-origin:50% 120%}
+@keyframes deal{from{opacity:0;transform:translateY(70px) rotate(-9deg) scale(.94)}}
+@keyframes slip{from{opacity:0;transform:translateY(50px)}}
+.card.top.away{animation:away .32s ease-in both}
+@keyframes away{to{opacity:0;transform:translate(46%,-4%) rotate(11deg)}}
+.card figure{position:absolute;inset:28px 28px auto;height:298px;margin:0;overflow:hidden;border:1px solid #03193c22;background:#0a1230}
+.card figure img{width:100%;height:100%;object-fit:cover;display:block}
+.note{position:absolute;left:26px;top:330px;margin:0;font:400 42px/36px Caveat,cursive;letter-spacing:-.05em;color:var(--ink);rotate:-2.2deg;transform-origin:left center;white-space:nowrap}
+.copy{position:absolute;left:28px;right:28px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start}
+.card small{font-size:14px;line-height:14px;text-transform:uppercase;letter-spacing:.04em;opacity:.68;text-box:trim-both cap alphabetic}
+.card h2{margin:11px 0 0;font:400 44px/38px var(--serif);letter-spacing:-.04em;color:var(--ink);text-box:trim-both cap alphabetic}
+.copy p{margin:18px 0 0;font-size:14.5px;line-height:19px;letter-spacing:-.02em;color:#03193cd9}
+.extlink{margin-top:10px;font-size:13px;font-weight:500;color:var(--ink);border-bottom:1px solid #03193c55;padding-bottom:2px}
+.extlink:hover{border-color:var(--ink)}
+
+/* Bio resume deck */
+.bio-card{padding:34px 28px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.bio-card h2{margin:12px 0 18px}
+.bio-body{width:100%;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:19px;letter-spacing:-.015em;color:#03193ce6}
+.bio-body .bio-item{border-top:1px solid #03193c1f;padding-top:11px}
+.bio-body .bio-item:first-child{border-top:0;padding-top:0}
+.bio-body .bio-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:500;color:var(--ink)}
+.bio-body .bio-date{font-size:11.5px;opacity:.62;white-space:nowrap}
+.bio-body .bio-sub{font-size:13px;opacity:.82;margin-top:3px;line-height:18px}
+.bio-body .bio-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bio-body .bio-tag{font-size:12px;line-height:1;padding:5px 9px;border-radius:99px;background:#03193c12;color:var(--ink);border:1px solid #03193c22}
+.bio-body .bio-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.6;font-weight:500}
+
+form.card{padding:36px 28px 28px;display:flex;flex-direction:column;align-items:flex-start}
+form.card h2{margin:14px 0 14px}
+form.card h2 em{font-style:italic}
+label{display:block;width:100%;margin-top:16px;font-size:14px;line-height:16px;opacity:.9}
+input,textarea{display:block;width:100%;margin-top:6px;border:0;border-bottom:1px solid #03193c4d;border-radius:0;background:transparent;padding:6px 0 8px;resize:none;font-size:16px;line-height:20px;outline:0;transition:border-color .3s}
+input:focus,textarea:focus{border-color:var(--ink)}
+.send{display:flex;gap:8px;margin-top:auto}
+.socials{display:flex;gap:14px;margin-top:12px;font-size:12.5px;font-weight:500;color:var(--ink)}
+.socials a{border-bottom:1px solid #03193c44;padding-bottom:1px}
+.socials a:hover{border-color:var(--ink)}
+.ink,.line{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:99px;transition:transform .5s var(--ease)}
+.ink{background:var(--ink);color:var(--lantern)}
+.line{box-shadow:inset 0 0 0 1px #03193c59}
+.ink:hover,.line:hover{transform:scale(1.04)}
+#mailnote{margin:10px 0 0;font-size:12px;line-height:14px;opacity:.65;min-height:14px}
+
+/* ---------- no WebGL ---------- */
+#still{background:no-repeat center 83% / min(88vw,92vh) auto}
+#still.closed{background-size:min(73vw,50vh) auto}
+.fallback{position:absolute;display:flex;right:var(--edge);bottom:14%;flex-direction:column;gap:4px}
+.fallback .tab{display:block;position:static;transform:none;background:#ffce7b;width:30px;height:24px;border-radius:3px}
+.fallback .tab:nth-child(odd){background:#f59679}
+.fallback .tab:after{left:auto;right:calc(100% + 8px)}
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:20;background:#070b1a;color:var(--moon);overflow:hidden}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+#loader .tale{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;font-size:16px;line-height:18px;letter-spacing:-.05em;white-space:nowrap;text-box:trim-both cap alphabetic}
+#loader .percent{position:absolute;left:50%;bottom:28px;translate:-50% 0;margin:0;display:flex;align-items:flex-end;font:italic 400 72px/58px var(--serif);letter-spacing:-.05em;white-space:nowrap}
+#loader .percent b,#loader .percent i{font-weight:400;font-style:italic;text-box:trim-both cap alphabetic}
+#loader .percent i{font-size:28px;line-height:22px}
+#loader .bar{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--lantern);transform:scaleX(0);transform-origin:50% 50%}
+#loader.open .tale,#loader.open .percent,#loader.open .bar{opacity:0;transition:opacity .45s ease}
+/* the book drifts into place while the clouds part */
+#book{transition:scale 2.8s cubic-bezier(.2,.7,.2,1)}
+#book.intro{scale:1.07;transition:none}
+
+/* ---------- narrow and short screens ---------- */
+@media(max-aspect-ratio:1/1){
+ :root{--edge:20px}
+ nav{top:54px}
+ #sound span{display:none}#sound{width:42px;padding:0}
+ #head{top:max(134px,17vh)}
+ h1{font-size:min(8.6vw,6vh)}
+ .cover h1{flex-direction:column;gap:14px;font-size:11vw}
+ .c3 h1{flex-direction:column;gap:14px}
+ #head p{font-size:14px;max-width:88%;line-height:19px}
+ .tab{width:6.2vw;height:3.4vw}.tab:after,.pin:after{display:none}
+ .pin{width:14vw;height:7vh}.pin[data-name=letter]{width:14vw;height:9vh;transform:translate(-50%,calc(-100% + 16px))}
+ .pin:before{width:32px;height:32px;font-size:15px}
+}
+@media(max-height:650px){#head{top:86px;gap:10px}#head p{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}

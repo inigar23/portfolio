@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1538"><title>Ragini V S — Declare variables, not war :)</title>
+<meta name="description" content="Ragini V S — CCE at Amrita Vishwa Vidyapeetham. A Moonlit Meadow pop-up storybook portfolio featuring PHANTOM, Indoor UWB Localization, and VibeGuard (YC26 Stackverse).">
+<link rel="icon" href="./wings.svg">
+<style>#loader{position:fixed;inset:0;z-index:20;background:#070b1a;color:#f5ecdd}</style>
+</head>
+<body>
+<main id="stage" aria-label="Ragini V S, an interactive pop-up portfolio">
+<div id="still" hidden></div><canvas id="book" aria-label="A book of five pop-up scenes. Scroll, swipe, or use the arrow keys."></canvas>
+<header>
+<button id="logo" data-go="0" aria-label="Ragini V S, back to the cover"><!--LOGO--></button>
+<nav aria-label="Chapters"><i id="thumb"></i><button data-go="1">Story</button><button data-go="4">Work</button><button data-go="3">About</button></nav>
+<div id="right"><button id="sound" class="glass" aria-pressed="false" aria-label="Play sound"><i><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span></button><button data-go="5" id="talk" class="duo"><span>Let’s talk</span><span class="dot">→</span></button></div>
+</header>
+<div id="head" aria-live="polite"><div id="chapter"></div><h1></h1><p></p></div>
+<div id="tabs"></div><div id="hot"></div>
+<footer></footer>
+</main>
+<div id="loader" role="progressbar" aria-label="Opening the book" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas aria-hidden="true"></canvas><p class="tale">Once upon a variable...</p><p class="percent"><b>0</b><i>%</i></p><i class="bar"></i></div>
+<dialog id="folio" class="popup" aria-label="Project">
+<div class="deck">
+<div class="bar"><div class="pager glass"><button class="dot" aria-label="Previous print">←</button><span class="count"><b>01</b> / <i>06</i></span><button class="dot" aria-label="Next print">→</button></div><button class="dot close" aria-label="Close">✕</button></div>
+<div class="card under" aria-hidden="true"></div>
+<article class="card top">
+<figure><img alt=""></figure>
+<p class="note"></p>
+<div class="copy"><small></small><h2></h2><p></p><a class="extlink" target="_blank" rel="noreferrer"></a></div>
+</article>
+</div>
+</dialog>
+<dialog id="bio" class="popup" aria-label="About Ragini V S">
+<div class="deck">
+<div class="bar"><div class="pager glass"><button class="dot" aria-label="Previous card">←</button><span class="count"><b>01</b> / <i>04</i></span><button class="dot" aria-label="Next card">→</button></div><button class="dot close" aria-label="Close">✕</button></div>
+<div class="card under" aria-hidden="true"></div>
+<article class="card top bio-card">
+<small></small><h2></h2>
+<div class="bio-body"></div>
+</article>
+</div>
+</dialog>
+<dialog id="letter" class="popup" aria-label="Write to Ragini">
+<div class="deck">
+<div class="bar"><span></span><button class="dot close" aria-label="Close">✕</button></div>
+<div class="card under" aria-hidden="true"></div>
+<form class="card top">
+<small>Dear Ragini,</small><h2>Let’s build <em>together.</em></h2>
+<label>Your name<input required name="name" autocomplete="name" maxlength="90"></label>
+<label>Your email<input required type="email" name="email" autocomplete="email"></label>
+<label>Tell me about the role or idea<textarea required name="idea" rows="3" maxlength="1600"></textarea></label>
+<div class="send"><button type="submit" class="ink">Send a letter →</button><button type="button" id="copy" class="line">Copy email</button></div>
+<div class="socials">
+<a href="https://github.com/inigar23" target="_blank" rel="noreferrer">GitHub @inigar23 ↗</a>
+<a href="https://linkedin.com/in/raginivs23" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+</div>
+<p id="mailnote" role="status"></p>
+</form>
+</div>
+</dialog>
+<script type="module" src="./src/main.js"></script>
+</body></html>

@@ -1,0 +1,22 @@
+{
+  "name": "once-upon-a-design",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "5.2.8",
+    "@fontsource/instrument-sans": "5.2.8",
+    "@fontsource/instrument-serif": "5.2.8",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "oxlint": "1.93.0",
+    "vite": "8.4.1"
+  }
+}

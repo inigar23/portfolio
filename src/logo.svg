@@ -1,0 +1,20 @@
+<svg width="124" height="29.002" viewBox="0 0 124 29.002" fill="none" xmlns="http://www.w3.org/2000/svg" overflow="visible" aria-hidden="true">
+<g class="word" fill="#03193C">
+<text x="0" y="23" font-family="Caveat, cursive" font-size="27" font-weight="400" letter-spacing="-0.04em">Ragini V S</text>
+</g>
+<g class="fly" transform="translate(8, 0)">
+<g class="wings">
+<path d="M99.1827 7.49137C90.8656 6.90575 98.3753 19.1736 103.636 10.0623C108.369 1.86373 95.448 -2.8681 99.1827 7.49137Z" fill="#E73D20"/>
+<path d="M107.405 12.2386C112.071 19.1486 97.6917 18.7789 102.952 9.66763C107.686 1.46902 118.244 10.2932 107.405 12.2386Z" fill="#E73D20"/>
+<circle cx="108.723" cy="8.75105" r="0.986896" fill="#FFD68A"/>
+<circle cx="101.544" cy="4.60625" r="0.986896" fill="#FFD68A"/>
+<circle cx="105.232" cy="13.6324" r="0.789517" fill="#FFD68A"/>
+<circle cx="99.0785" cy="10.0802" r="0.789517" fill="#FFD68A"/>
+<circle cx="104.799" cy="12.015" r="0.394758" fill="#FFD68A"/>
+<circle cx="100.696" cy="9.64663" r="0.394758" fill="#FFD68A"/>
+</g>
+<path d="M104.653 7.51077C106.206 5.45923 108.091 4.48159 109.901 5.52654" stroke-linecap="round" stroke="#411E1E"/>
+<path d="M104.653 7.51077C105.654 5.14077 105.558 3.01866 103.748 1.97372" stroke-linecap="round" stroke="#411E1E"/>
+<path d="M104.838 7.19131L100.89 14.0287" stroke-linecap="round" stroke="#411E1E"/>
+</g>
+</svg>
