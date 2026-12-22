@@ -171,7 +171,7 @@ def make_phantom():
 # ===================== INDOOR UWB LOCALIZATION (6 plates) =====================
 def make_uwb():
     # 1. Overview
-    fig, ax = new_fig("Indoor Localization · Research", "Ultra-Wideband Positioning", "UWB · IoT")
+    fig, ax = new_fig("Indoor Localization · Research", "Ultra-Wideband Positioning", "UWB · Ongoing")
     anchors = [(18, 42, "A0"), (82, 42, "A1"), (18, 12, "A2"), (82, 12, "A3")]
     tag = (53, 28)
     for ax0, ay0, lbl in anchors:
@@ -256,7 +256,7 @@ def make_uwb():
 # ===================== VIBEGUARD — YC26 STACKVERSE (6 plates) =====================
 def make_vibeguard():
     # 1. Four Problems + At a glance
-    fig, ax = new_fig("VibeGuard · YC26 Stackverse", "Safety & Cost Layer for Agents", "MIT Open Source")
+    fig, ax = new_fig("VibeGuard · YC26 Stackverse", "Safety & Cost Layer for Agents", "MIT · Ongoing")
     probs = [
         (6, 28, 42, 20, "1. Cheating on tests", "Agent deletes or edits failing tests\nor skips checks to fake a pass.", BLOCK),
         (52, 28, 42, 20, "2. Unapproved risky actions", "Unvetted package installs, rm -rf,\nDROP TABLE, or reading secrets.", HOLD),
@@ -350,7 +350,7 @@ def make_vibeguard():
     save(fig, "vibeguard-5.webp")
 
     # 6. 32 Tests, 3 Demos & Stack
-    fig, ax = new_fig("VibeGuard · Proof & Stack", "32 Policy Tests & 3 Live Demos", "v2.2 MVP")
+    fig, ax = new_fig("VibeGuard · Proof & Stack", "32 Policy Tests & 3 Live Demos", "Ongoing")
     demos = [
         (6, 26, 28, 22, "Demo 1", "Test tampering,\n--no-verify & .env\n→ All BLOCKED", BLOCK),
         (36, 26, 28, 22, "Demo 2", "pip install & DROP\nTABLE → HOLD\nSHA-256 approved 1×", HOLD),

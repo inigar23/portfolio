@@ -52,7 +52,7 @@ const projects={
  },
  mellow:{
   title:'VibeGuard',
-  field:'YC26 Stackverse · Open Source (MIT)',
+  field:'YC26 Stackverse · MIT · Ongoing',
   repo:'https://github.com/inigar23',
   repoLabel:'github.com/inigar23 ↗',
   text:'A deterministic safety and cost-control layer for AI coding agents: 5 guarded tools, 4 decisions, SHA-256 approval locks, and $0.50 session caps.',
